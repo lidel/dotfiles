@@ -4,6 +4,10 @@
 
 set $mod Mod4
 
+# Shortcuts that change the focused window carry $notgame, so they do nothing
+# when that window is a Steam game (class steam_app_*)
+set $notgame [con_id=__focused__ class="^(?!steam_app_)"]
+
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
 #font pango:monospace 8
@@ -34,7 +38,7 @@ bindsym $mod+Return exec alacritty
 bindsym $mod+grave  exec alacritty
 
 # kill focused window
-bindsym $mod+Shift+q kill
+bindsym $mod+Shift+q $notgame kill
 
 # emoji picker (hello fellow kids)
 bindsym $mod+slash exec "splatmoji -s light type"
@@ -70,27 +74,27 @@ bindsym $mod+Right focus right
 #bindsym $mod+Shift+semicolon move right
 
 # alternatively, you can use the cursor keys:
-bindsym $mod+Shift+Left move left
-bindsym $mod+Shift+Down move down
-bindsym $mod+Shift+Up move up
-bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+Left $notgame move left
+bindsym $mod+Shift+Down $notgame move down
+bindsym $mod+Shift+Up $notgame move up
+bindsym $mod+Shift+Right $notgame move right
 
 # split in horizontal orientation
-bindsym $mod+h split h
+bindsym $mod+h $notgame split h
 
 # split in vertical orientation
-bindsym $mod+v split v
+bindsym $mod+v $notgame split v
 
 # enter fullscreen mode for the focused container
-bindsym $mod+f fullscreen toggle
+bindsym $mod+f $notgame fullscreen toggle
 
 # change container layout (stacked, tabbed, toggle split)
-bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
+bindsym $mod+s $notgame layout stacking
+bindsym $mod+w $notgame layout tabbed
+bindsym $mod+e $notgame layout toggle split
 
 # toggle tiling / floating
-bindsym $mod+Shift+space floating toggle
+bindsym $mod+Shift+space $notgame floating toggle
 
 # change focus between tiling / floating windows
 bindsym $mod+space focus mode_toggle
@@ -114,16 +118,16 @@ bindsym $mod+9 workspace 9
 bindsym $mod+0 workspace 10
 
 # move focused container to workspace
-bindsym $mod+Shift+1 move container to workspace 1
-bindsym $mod+Shift+2 move container to workspace 2
-bindsym $mod+Shift+3 move container to workspace 3
-bindsym $mod+Shift+4 move container to workspace 4
-bindsym $mod+Shift+5 move container to workspace 5
-bindsym $mod+Shift+6 move container to workspace 6
-bindsym $mod+Shift+7 move container to workspace 7
-bindsym $mod+Shift+8 move container to workspace 8
-bindsym $mod+Shift+9 move container to workspace 9
-bindsym $mod+Shift+0 move container to workspace 10
+bindsym $mod+Shift+1 $notgame move container to workspace 1
+bindsym $mod+Shift+2 $notgame move container to workspace 2
+bindsym $mod+Shift+3 $notgame move container to workspace 3
+bindsym $mod+Shift+4 $notgame move container to workspace 4
+bindsym $mod+Shift+5 $notgame move container to workspace 5
+bindsym $mod+Shift+6 $notgame move container to workspace 6
+bindsym $mod+Shift+7 $notgame move container to workspace 7
+bindsym $mod+Shift+8 $notgame move container to workspace 8
+bindsym $mod+Shift+9 $notgame move container to workspace 9
+bindsym $mod+Shift+0 $notgame move container to workspace 10
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
@@ -159,7 +163,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 # Make the currently focused window a scratchpad
-bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+Shift+minus $notgame move scratchpad
 
 # Show the first scratchpad window
 bindsym $mod+minus scratchpad show
@@ -174,7 +178,7 @@ bindsym --whole-window $mod+button2 exec ~/.i3/i3-find-empty-workspace
 
 # Move the workspace or window to the next output
 bindsym $mod+Shift+o move workspace to output next
-bindsym --whole-window $mod+Shift+button2 move window to output next
+bindsym --whole-window $mod+Shift+button2 $notgame move window to output next
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
@@ -213,7 +217,7 @@ new_float  1pixel
 hide_edge_borders smart
 
 # Border changing (to see title when needed)
-bindsym $mod+b border toggle
+bindsym $mod+b $notgame border toggle
 
 
 
