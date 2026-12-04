@@ -43,13 +43,6 @@
     XF86AudioNext
 
 
-# workaround for old i3: https://github.com/i3/i3/issues/1429
-"i3 workspace prev_on_output"
-    b:8
-
-"i3 workspace next_on_output"
-    b:9
-
 # workaround for a laptop without pgup
 "xdotool key Page_Up"
     Shift + Prior
