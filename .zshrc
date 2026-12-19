@@ -187,6 +187,15 @@ ffmpeg-dlna () {
     done
 }
 
+# Repack anything (MKV usually) to MP4 for my old TV's DLNA player, which cannot open MKV:
+# first video track and all audio, no re-encoding.
+mkv2mp4 () {
+    local file
+    for file in "$@"; do
+        nice ionice -c3 ffmpeg -i "${file}" -map 0:v:0 -map 0:a -c copy -strict experimental "${file:r}.mp4" || return
+    done
+}
+
 # GIT
 
 alias g='git'
