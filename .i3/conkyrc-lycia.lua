@@ -131,9 +131,18 @@ ${endif}
     ${endif}
   },
   {
-    "full_text": "${acpitemp}℃",
+    "full_text": "CPU:${hwmon coretemp temp 1}℃",
     "color":
-      ${if_match ${acpitemp}>65}
+      ${if_match ${hwmon coretemp temp 1}>65}
+        "\#E84F4F"
+      ${else}
+        "\#909090"
+      ${endif}
+  },
+  {
+    "full_text": "SSD:${hwmon nvme temp 1}℃",
+    "color":
+      ${if_match ${hwmon nvme temp 1}>60}
         "\#E84F4F"
       ${else}
         "\#909090"
